@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #080A12;
+  --bg-navy: #101525;
+  --neon-cyan: #00F5FF;
+  --neon-purple: #A855F7;
+  --neon-green: #39FF14;
+  --neon-pink: #FF2E93;
+  --text-primary: #F1F5F9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #080A12;
+    color: #F1F5F9;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.font-pixel {
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: 0.04em;
+}
+
+.font-mono-retro {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Subtle Pixel Grid Background */
+.pixel-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 245, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 245, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle CRT Scanlines Overlay */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+}
+
+/* Glassmorphism Arcade Panel */
+.arcade-glass {
+  background: linear-gradient(145deg, rgba(16, 21, 37, 0.86), rgba(8, 10, 18, 0.92));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Pixel Corner Chamfer Look */
+.pixel-corners {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 12px 30px -10px rgba(0, 0, 0, 0.75);
+}
+
+/* 3D Card Tilt Wrapper */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.card-3d:hover {
+  transform: translateY(-6px) rotateX(2deg);
+}
+
+/* Keyframes */
+@keyframes float-pixel {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-24px) translateX(6px);
+    opacity: 0.65;
+  }
+}
+
+@keyframes arcade-pulse {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.45));
+  }
+  50% {
+    opacity: 0.78;
+    filter: drop-shadow(0 0 14px rgba(0, 245, 255, 0.75));
+  }
+}
+
+@keyframes shake-row {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-7px); }
+  30% { transform: translateX(7px); }
+  45% { transform: translateX(-6px); }
+  60% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+  90% { transform: translateX(3px); }
+}
+
+@keyframes tile-pop {
+  0% { transform: scale(0.9); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes tile-flip {
+  0% { transform: rotateX(0deg); }
+  45% { transform: rotateX(90deg); }
+  55% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+@keyframes bounce-pixel {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  70% { transform: translateY(-4px); }
+}
+
+.animate-float-pixel {
+  animation: float-pixel 6s ease-in-out infinite;
+}
+
+.animate-arcade-pulse {
+  animation: arcade-pulse 2.6s ease-in-out infinite;
+}
+
+.animate-shake-row {
+  animation: shake-row 0.42s ease-in-out;
+}
+
+.animate-tile-pop {
+  animation: tile-pop 0.16s ease-out;
+}
+
+.animate-tile-flip {
+  animation: tile-flip 0.55s ease-in-out forwards;
+}
+
+.animate-bounce-pixel {
+  animation: bounce-pixel 0.7s ease-in-out;
+}
+
+@keyframes glitch-flicker {
+  0%, 92%, 100% {
+    text-shadow: 0 0 12px rgba(0, 245, 255, 0.45);
+    transform: translate(0, 0);
+  }
+  93% {
+    text-shadow: -2px 0 #FF2E93, 2px 0 #00F5FF;
+    transform: translate(-1px, 0);
+  }
+  95% {
+    text-shadow: 2px 0 #39FF14, -2px 0 #A855F7;
+    transform: translate(1px, 0);
+  }
+  97% {
+    text-shadow: -1px 0 #00F5FF, 1px 0 #FF2E93;
+    transform: translate(0, 0);
+  }
+}
+
+.glitch-text {
+  animation: glitch-flicker 5s infinite;
+}
+
+.footer-pixel-pattern {
+  background-image:
+    radial-gradient(rgba(0, 245, 255, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(168, 85, 247, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Synthwave 3D Horizon Grid Floor */
+@keyframes synthwave-scroll {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 0 48px, 0 0;
+  }
+}
+
+.synthwave-grid-floor {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 245, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(to right, rgba(168, 85, 247, 0.24) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(520px) rotateX(68deg);
+  transform-origin: center top;
+  animation: synthwave-scroll 2.4s linear infinite;
+}
+
+/* Occasional Horizontal Scanline Sweep */
+@keyframes scanline-sweep {
+  0% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.45;
+  }
+  90% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.animate-scanline-sweep {
+  animation: scanline-sweep 7s linear infinite;
+}
+
+/* Chromatic Aberration & Pixel Heading Gradient */
+.pixel-arcade-title {
+  background: linear-gradient(135deg, #00F5FF 0%, #7DD3FC 35%, #A855F7 75%, #FF2E93 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pixel-arcade-chroma {
+  text-shadow:
+    -2px 0 0 rgba(255, 46, 147, 0.45),
+    2px 0 0 rgba(0, 245, 255, 0.5),
+    0 0 28px rgba(0, 245, 255, 0.35),
+    0 0 54px rgba(168, 85, 247, 0.28);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080A12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00F5FF;
+}
+
+/* Respect Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-pixel,
+  .animate-arcade-pulse,
+  .animate-shake-row,
+  .animate-tile-pop,
+  .animate-tile-flip,
+  .animate-bounce-pixel,
+  .glitch-text,
+  .synthwave-grid-floor,
+  .animate-scanline-sweep {
+    animation: none !important;
+  }
+
+  .card-3d,
+  .card-3d:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}
