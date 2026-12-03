@@ -84,13 +84,23 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono-retro">
-          <span>© {new Date().getFullYear()} PIXEL PLAY ARCADE · ALL RECORDS STORED LOCALLY</span>
+        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 text-center sm:text-left">
+            <span className="text-slate-500 font-mono-retro">
+              © 2026 PIXEL ARCADE · ALL RECORDS STORED LOCALLY
+            </span>
+            <span className="hidden sm:inline text-slate-700" aria-hidden="true">
+              ·
+            </span>
+            <span className="text-[#9E9BB8]/80 hover:text-[#E2E0F5] transition-colors duration-200 tracking-wide">
+              Created by Anubhav
+            </span>
+          </div>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#00F5FF]/40 bg-[#101525] text-[#00F5FF] hover:bg-[#00F5FF]/15 transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#00F5FF]/40 bg-[#101525] text-[#00F5FF] hover:bg-[#00F5FF]/15 transition font-mono-retro"
           >
             <ArrowUp className="w-3.5 h-3.5" />
             BACK TO TOP
