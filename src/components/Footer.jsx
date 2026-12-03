@@ -92,8 +92,8 @@ export function Footer() {
             <span className="hidden sm:inline text-slate-700" aria-hidden="true">
               ·
             </span>
-            <span className="text-[#9E9BB8]/80 hover:text-[#E2E0F5] transition-colors duration-200 tracking-wide">
-              Created by Anubhav
+            <span className="text-[#9E9BB8]/80 hover:text-[#E2E0F5] transition-colors duration-200 tracking-wide whitespace-normal">
+              Created by Anubhav Choudhary
             </span>
           </div>
 

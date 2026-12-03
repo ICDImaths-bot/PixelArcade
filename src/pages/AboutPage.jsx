@@ -104,6 +104,46 @@ export function AboutPage() {
           ))}
         </div>
       </section>
+
+      {/* About the Creator */}
+      <section className="arcade-glass rounded-xl border border-[#A855F7]/35 p-6 sm:p-8">
+        <div className="flex flex-col sm:flex-row sm:items-start gap-5">
+          {/* Subtle Pixel-Art Controller / Computer Accent */}
+          <div className="w-12 h-12 rounded-xl border border-[#00F5FF]/35 bg-[#080A12]/80 flex items-center justify-center shrink-0">
+            <svg
+              viewBox="0 0 16 16"
+              shapeRendering="crispEdges"
+              className="w-7 h-7"
+              aria-hidden="true"
+            >
+              <rect x="2" y="2" width="12" height="9" fill="#1E293B" />
+              <rect x="3" y="3" width="10" height="7" fill="#080A12" />
+              <rect x="4" y="4" width="4" height="1" fill="#00F5FF" />
+              <rect x="4" y="6" width="6" height="1" fill="#39FF14" />
+              <rect x="4" y="8" width="3" height="1" fill="#A855F7" />
+              <rect x="6" y="11" width="4" height="2" fill="#64748B" />
+              <rect x="4" y="13" width="8" height="1" fill="#00F5FF" opacity="0.7" />
+            </svg>
+          </div>
+
+          <div className="space-y-3">
+            <div>
+              <p className="font-mono-retro text-[11px] text-[#A855F7] tracking-widest">
+                PLAYER PROFILE · BUILDER
+              </p>
+              <h2 className="font-pixel text-xs sm:text-sm text-[#00F5FF] mt-1.5">
+                ABOUT THE CREATOR
+              </h2>
+            </div>
+
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
+              Hey, I&apos;m Anubhav Choudhary! I&apos;m a first-year B.Tech Computer Science and
+              Engineering student at BMSCE, Bengaluru, exploring the world of coding and trying to
+              make fun, creative things along the way. PIXEL ARCADE is one of those experiments!
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
